@@ -71,3 +71,85 @@ body {
     padding-inline: 3.75rem;
   }
 }
+
+/* Marquee + rotation keyframes (pure CSS so they stay off the main thread) */
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+.marquee-track {
+  animation: marquee linear infinite;
+}
+.marquee-track.marquee-reverse {
+  animation-name: marquee-reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+.spin-slow {
+  animation: spin 18s linear infinite;
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow,
+  .float {
+    animation: none;
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(8%, -10%) scale(1.1);
+  }
+  66% {
+    transform: translate(-10%, 6%) scale(0.92);
+  }
+}
+.hero-blob {
+  animation: blob 14s ease-in-out infinite;
+  opacity: 0.85;
+}
+.hero-blob--2 {
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+.hero-blob--3 {
+  animation-duration: 11s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob {
+    animation: none;
+  }
+}
