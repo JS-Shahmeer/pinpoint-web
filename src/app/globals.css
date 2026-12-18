@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette */
+:root {
+  --brand-orange: #ff957a;
+  --brand-black: #1e1d1d;
+  --brand-white: #ffffff;
+
+  --background: #faf6f4;
+  --surface: #ffffff;
+  --foreground: #1e1d1d;
+  --muted: #6b6767;
+  --border: rgba(30, 29, 29, 0.12);
+}
+
+.dark {
+  --background: #1e1d1d;
+  --surface: #2a2828;
+  --foreground: #ffffff;
+  --muted: #a8a3a3;
+  --border: rgba(255, 255, 255, 0.14);
+}
+
+@theme inline {
+  --color-orange: var(--brand-orange);
+  --color-ink: var(--brand-black);
+  --color-paper: var(--brand-white);
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+
+  --font-sans: var(--font-funnel-sans);
+  --font-display: var(--font-funnel-display);
+
+  --radius-card: 1.625rem;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--brand-orange);
+  color: var(--brand-black);
+}
+
+/* Shared page container: matches the reference's 60px desktop gutters */
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @variant md {
+    padding-inline: 2.5rem;
+  }
+  @variant lg {
+    padding-inline: 3.75rem;
+  }
+}
